@@ -10,6 +10,7 @@ import com.hubspot.slack.client.methods.params.bookmarks.BookmarksAddParams;
 import com.hubspot.slack.client.methods.params.bookmarks.BookmarksEditParams;
 import com.hubspot.slack.client.methods.params.bookmarks.BookmarksListParams;
 import com.hubspot.slack.client.methods.params.bookmarks.BookmarksRemoveParams;
+import com.hubspot.slack.client.methods.params.bots.BotsInfoParams;
 import com.hubspot.slack.client.methods.params.calls.CallsAddParams;
 import com.hubspot.slack.client.methods.params.calls.CallsEndParams;
 import com.hubspot.slack.client.methods.params.calls.CallsInfoParams;
@@ -91,6 +92,7 @@ import com.hubspot.slack.client.models.response.bookmarks.BookmarkAddResponse;
 import com.hubspot.slack.client.models.response.bookmarks.BookmarkEditResponse;
 import com.hubspot.slack.client.models.response.bookmarks.BookmarkListResponse;
 import com.hubspot.slack.client.models.response.bookmarks.BookmarkRemoveResponse;
+import com.hubspot.slack.client.models.response.bots.BotsInfoResponse;
 import com.hubspot.slack.client.models.response.calls.CallsAddResponse;
 import com.hubspot.slack.client.models.response.calls.CallsEndResponse;
 import com.hubspot.slack.client.models.response.calls.CallsInfoResponse;
@@ -155,6 +157,12 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 // See https://api.slack.com/changelog/2020-01-deprecating-antecedents-to-the-conversations-api for details on deprecations starting 7 January 2020
+/**
+ * This interface is implemented by clients outside this repository. Every new method must be
+ * added as a {@code default} method (for example one that throws {@link
+ * UnsupportedOperationException} with {@link #NOT_IMPLEMENTED}), and overridden in {@link
+ * SlackWebClient}. An abstract method breaks the compilation of every existing implementation.
+ */
 public interface SlackClient extends Closeable, SlackChatStreamClient {
   String NOT_IMPLEMENTED = "Method not implemented";
   // auth
@@ -176,6 +184,13 @@ public interface SlackClient extends Closeable, SlackChatStreamClient {
   CompletableFuture<Result<UsersInfoResponse, SlackError>> lookupUserByEmail(
     UserEmailParams email
   );
+
+  default CompletableFuture<Result<BotsInfoResponse, SlackError>> getBotInfo(
+    BotsInfoParams params
+  ) {
+    throw new UnsupportedOperationException(NOT_IMPLEMENTED);
+  }
+
   CompletableFuture<Result<UsersProfileResponse, SlackError>> getUserProfile(
     UsersInfoParams params
   );
