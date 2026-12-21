@@ -99,6 +99,18 @@ public class SlackResponseTest {
   }
 
   @Test
+  public void itDoesDeserializeBotNotFoundError() throws Exception {
+    SlackErrorResponse errorResponse = TestMappers.OBJECT_MAPPER.readValue(
+      "{\"ok\": false, \"error\": \"bot_not_found\"}",
+      SlackErrorResponse.class
+    );
+
+    assertThat(errorResponse.isOk()).isFalse();
+    assertThat(errorResponse.getError().get().getType())
+      .isEqualTo(SlackErrorType.BOT_NOT_FOUND);
+  }
+
+  @Test
   public void itDoesDeserializeBotResponseWithoutAppId() throws Exception {
     BotsInfoResponse botResponse = TestMappers.OBJECT_MAPPER.readValue(
       BOT_RESPONSE_WITHOUT_APP_ID,

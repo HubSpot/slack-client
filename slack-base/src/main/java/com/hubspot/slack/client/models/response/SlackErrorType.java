@@ -13,6 +13,7 @@ public enum SlackErrorType {
   ALREADY_REACTED("already_reacted"),
   APP_MISSING_ACTION_URL("app_missing_action_url"),
   AS_USER_NOT_SUPPORTED("as_user_not_supported"),
+  BOT_NOT_FOUND("bot_not_found"),
 
   CANT_DELETE_MESSAGE("cant_delete_message"),
   CANT_UPDATE_MESSAGE("cant_update_message"),
