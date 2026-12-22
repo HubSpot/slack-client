@@ -40,6 +40,7 @@ import com.hubspot.slack.client.methods.params.bookmarks.BookmarksAddParams;
 import com.hubspot.slack.client.methods.params.bookmarks.BookmarksEditParams;
 import com.hubspot.slack.client.methods.params.bookmarks.BookmarksListParams;
 import com.hubspot.slack.client.methods.params.bookmarks.BookmarksRemoveParams;
+import com.hubspot.slack.client.methods.params.bots.BotsInfoParams;
 import com.hubspot.slack.client.methods.params.calls.CallsAddParams;
 import com.hubspot.slack.client.methods.params.calls.CallsEndParams;
 import com.hubspot.slack.client.methods.params.calls.CallsInfoParams;
@@ -128,6 +129,7 @@ import com.hubspot.slack.client.models.response.bookmarks.BookmarkAddResponse;
 import com.hubspot.slack.client.models.response.bookmarks.BookmarkEditResponse;
 import com.hubspot.slack.client.models.response.bookmarks.BookmarkListResponse;
 import com.hubspot.slack.client.models.response.bookmarks.BookmarkRemoveResponse;
+import com.hubspot.slack.client.models.response.bots.BotsInfoResponse;
 import com.hubspot.slack.client.models.response.calls.CallsAddResponse;
 import com.hubspot.slack.client.models.response.calls.CallsEndResponse;
 import com.hubspot.slack.client.models.response.calls.CallsInfoResponse;
@@ -482,6 +484,13 @@ public class SlackWebClient implements SlackClient {
       params,
       UsersInfoResponse.class
     );
+  }
+
+  @Override
+  public CompletableFuture<Result<BotsInfoResponse, SlackError>> getBotInfo(
+    BotsInfoParams params
+  ) {
+    return postSlackCommand(SlackMethods.bots_info, params, BotsInfoResponse.class);
   }
 
   @Override
