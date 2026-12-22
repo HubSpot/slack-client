@@ -3,6 +3,7 @@ package com.hubspot.slack.client.models.response;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.hubspot.slack.client.TestMappers;
+import com.hubspot.slack.client.methods.params.bots.BotsInfoParams;
 import com.hubspot.slack.client.models.response.bots.BotsInfoResponse;
 import com.hubspot.slack.client.models.response.users.UsersInfoResponse;
 import org.junit.Test;
@@ -94,7 +95,7 @@ public class SlackResponseTest {
     assertThat(botResponse.isOk()).isTrue();
     assertThat(botResponse.getBot().getId()).isEqualTo("B0CUH69JWTB");
     assertThat(botResponse.getBot().isDeleted()).isFalse();
-    assertThat(botResponse.getBot().getName()).isEqualTo("Google Calendar");
+    assertThat(botResponse.getBot().getName()).contains("Google Calendar");
     assertThat(botResponse.getBot().getAppId()).contains("ADZ494LHY");
   }
 
@@ -119,5 +120,35 @@ public class SlackResponseTest {
 
     assertThat(botResponse.getBot().isDeleted()).isTrue();
     assertThat(botResponse.getBot().getAppId()).isEmpty();
+  }
+
+  @Test
+  public void itDoesDeserializeBotResponseWithoutNameAndDeleted() throws Exception {
+    BotsInfoResponse botResponse = TestMappers.OBJECT_MAPPER.readValue(
+      "{\"ok\": true, \"bot\": {\"id\": \"B0CUH69JWTB\"}}",
+      BotsInfoResponse.class
+    );
+
+    assertThat(botResponse.getBot().getId()).isEqualTo("B0CUH69JWTB");
+    assertThat(botResponse.getBot().isDeleted()).isFalse();
+    assertThat(botResponse.getBot().getName()).isEmpty();
+  }
+
+  @Test
+  public void itSerializesBotInfoParamsWithoutTeamIdWhenNotSet() throws Exception {
+    String json = TestMappers.OBJECT_MAPPER.writeValueAsString(
+      BotsInfoParams.builder().setBotId("B0CUH69JWTB").build()
+    );
+
+    assertThat(json).contains("\"bot\":\"B0CUH69JWTB\"").doesNotContain("team_id");
+  }
+
+  @Test
+  public void itSerializesBotInfoParamsWithTeamId() throws Exception {
+    String json = TestMappers.OBJECT_MAPPER.writeValueAsString(
+      BotsInfoParams.builder().setBotId("B0CUH69JWTB").setTeamId("T024G0P55").build()
+    );
+
+    assertThat(json).contains("\"team_id\":\"T024G0P55\"");
   }
 }
